@@ -26,6 +26,7 @@ const toolsLinks = [
   { name: "GD Auto Export", path: "/tools/gd-auto-export" },
   { name: "Audio Silence Padder", path: "/tools/audio-silence-padder" },
   { name: "Spotify Art Tester", path: "/tools/spotify-art-tester" },
+  { name: "SoundCloud Banner Splitter", path: "/tools/soundcloud-banner-splitter" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
