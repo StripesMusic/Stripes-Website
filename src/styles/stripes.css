@@ -327,11 +327,11 @@ html.s-locked {
   border: 1px solid var(--s-line-strong);
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.16s var(--s-ease);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, scale 150ms ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 .s-btn:active {
-  transform: scale(0.97);
+  scale: 0.97;
 }
 .s-btn-solid {
   background: var(--s-accent);
@@ -469,7 +469,10 @@ html.s-locked {
   background: none;
   border: 0;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color 0.2s, scale 150ms ease-out;
+}
+.s-tools-menu > button:active {
+  scale: 0.97;
 }
 .s-nav-links > a[aria-current="page"],
 .s-tools-menu > button[aria-current="page"] {
@@ -509,7 +512,7 @@ html.s-locked {
   border: 1px solid var(--s-line);
   border-radius: 14px;
   opacity: 0;
-  transform: translateY(-4px) scale(0.98);
+  transform: translateY(-4px) scale(0.97);
   transform-origin: top right;
   pointer-events: none;
   transition: opacity 0.18s, transform 0.18s var(--s-ease);
@@ -1248,10 +1251,12 @@ html.s-locked {
   z-index: 1;
   margin-left: -8px;
   border-radius: 50%;
-  transition: margin 0.35s var(--s-ease), transform 0.25s var(--s-ease);
+  transition: translate 0.35s var(--s-ease), transform 0.25s var(--s-ease);
 }
+/* the faces fan out with translate (no layout work each frame); each face moves 12px more than
+   the one before it, which is what the old margin change did */
 .s-rel-row.is-hover .s-collab {
-  margin-left: 4px;
+  translate: calc(var(--i, 0) * 12px) 0;
 }
 /* a bigger tap area than the face itself, and a Spotify-green dot that says where it goes */
 .s-collab::before {
@@ -1269,11 +1274,13 @@ html.s-locked {
   border-radius: 50%;
   background: #1ed760;
   box-shadow: 0 0 0 2px var(--s-panel);
-  transform: scale(0);
-  transition: transform 0.2s var(--s-ease);
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.2s var(--s-ease), transform 0.2s var(--s-ease);
 }
 .s-collab:hover::after,
 .s-collab:focus-visible::after {
+  opacity: 1;
   transform: scale(1);
 }
 .s-collab-face {
@@ -1341,10 +1348,10 @@ html.s-locked {
   background: transparent;
   color: var(--s-fg);
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.16s var(--s-ease);
+  transition: border-color 0.2s, scale 150ms ease-out;
 }
 .s-icon-btn:active {
-  transform: scale(0.94);
+  scale: 0.97;
 }
 @media (hover: hover) and (pointer: fine) {
   .s-icon-btn:hover {
@@ -1376,7 +1383,7 @@ html.s-locked {
   object-fit: cover;
   border-radius: 8px;
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale(0.97);
   transition: opacity 0.22s, transform 0.3s var(--s-ease);
   box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
 }
@@ -2935,6 +2942,7 @@ html.s-preloading {
 @keyframes s-zoom-in {
   from {
     opacity: 0;
+    transform: scale(0.97);
   }
 }
 .s-zoom-stage {
@@ -3130,7 +3138,7 @@ html.s-preloading {
 @keyframes s-dlg-in {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.985);
+    transform: translateY(16px) scale(0.97);
   }
 }
 .s-art-dialog-in {
@@ -3188,4 +3196,16 @@ html.s-preloading {
   .s-art-dialog[open] {
     animation: none;
   }
+}
+
+/* ---------- motion rules ---------- */
+/* lets height: auto (and other size keywords) animate, used by the fold-out sections below */
+:root {
+  interpolate-size: allow-keywords;
+}
+/* while the colour scheme flips, nothing fades on its own clock, so the whole page changes in one
+   go (lib/theme.ts adds the class for a frame); the switch's own swatch still turns over */
+.theme-switching,
+.theme-switching *:not(.s-theme-ico) {
+  transition: none !important;
 }

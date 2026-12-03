@@ -1,7 +1,7 @@
 // Releases as a quiet list. Hovering a row shows its cover by the cursor and, once previews are
 // switched on, plays its clip. The homepage shows the latest few; the Music page shows them all,
 // split by year, with filters.
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { releases, previewUrl, type Collaborator, type Release } from "../../data/releases";
 import { audio, type Track } from "../../lib/audio";
@@ -182,8 +182,8 @@ export function Collabs({ list }: { list: Collaborator[] }) {
     <span className="s-collabs">
       <span className="s-rel-credit">with</span>
       <span className="s-collab-stack">
-        {list.map((c) => (
-          <a key={c.name} className="s-collab" href={c.link} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on Spotify`}>
+        {list.map((c, i) => (
+          <a key={c.name} className="s-collab" style={{ "--i": i } as CSSProperties} href={c.link} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on Spotify`}>
             <Face c={c} />
             <span className="s-collab-name" aria-hidden="true">
               {c.name} ↗

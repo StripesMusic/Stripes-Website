@@ -267,7 +267,10 @@
   backdrop-filter: blur(8px);
   cursor: pointer;
   opacity: 0.85;
-  transition: opacity 0.2s, background-color 0.2s;
+  transition: opacity 0.2s, background-color 0.2s, scale 150ms ease-out;
+}
+.s-loop-btn:active {
+  scale: 0.97;
 }
 .s-loop-count {
   position: absolute;
@@ -590,7 +593,7 @@
 }
 .s-art-clip .is-moving .s-yt-play {
   opacity: 0;
-  transform: scale(0.9);
+  transform: scale(0.97);
 }
 .s-art-clip .s-yt-play {
   transition: opacity 0.3s, transform 0.3s var(--s-ease), background-color 0.25s, border-color 0.25s;
@@ -625,6 +628,10 @@
   border: 1px solid var(--s-line);
   background: #000;
   cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+.s-clip-strip button:active {
+  scale: 0.97;
 }
 .s-clip-strip button[aria-pressed="true"] {
   border-color: var(--s-accent);
@@ -888,6 +895,18 @@
   border-radius: 8px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+/* a link or value that can't be used: the field turns red (and shakes once, from the tool's code) */
+.s-input.is-bad {
+  --s-bad: #ff8a7a;
+  border-color: var(--s-bad);
+}
+:root[data-theme="light"] .s-input.is-bad {
+  --s-bad: #b3261e;
+}
+.s-input.is-bad:focus {
+  border-color: var(--s-bad);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-bad) 30%, transparent);
+}
 .s-input::placeholder {
   color: color-mix(in srgb, var(--s-muted) 70%, transparent);
 }
@@ -925,7 +944,10 @@
   border: 1px solid var(--s-line-strong);
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, scale 150ms ease-out;
+}
+.s-seg button:active:not(:disabled) {
+  scale: 0.97;
 }
 .s-seg button[aria-pressed="true"] {
   color: var(--s-accent-ink);
@@ -1012,9 +1034,10 @@
 }
 .s-progress > span:first-child {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   background: var(--s-accent);
-  transition: width 0.3s var(--s-ease);
+  transform-origin: left;
+  transition: transform 0.3s var(--s-ease);
 }
 .s-progress .s-mono {
   position: relative;
@@ -1210,6 +1233,15 @@
 }
 .s-scb-tune summary {
   cursor: pointer;
+}
+/* the fold-out opens and closes smoothly (height: auto can animate thanks to interpolate-size) */
+.s-scb-tune::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.3s var(--s-ease), content-visibility 0.3s allow-discrete;
+}
+.s-scb-tune[open]::details-content {
+  height: auto;
 }
 .s-scb-tune-row {
   margin-top: 14px;
@@ -1432,14 +1464,16 @@
   margin-top: -2px;
   border-left: 1.5px solid var(--s-accent-ink);
   border-bottom: 1.5px solid var(--s-accent-ink);
-  transform: rotate(-45deg) scale(0);
-  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1);
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.97);
+  transition: opacity 0.12s cubic-bezier(0.2, 0, 0, 1), transform 0.12s cubic-bezier(0.2, 0, 0, 1);
 }
 .s-ms-opt input:checked {
   border-color: var(--s-accent);
   background: var(--s-accent);
 }
 .s-ms-opt input:checked::after {
+  opacity: 1;
   transform: rotate(-45deg) scale(1);
 }
 .s-ms-opt input:focus-visible {

@@ -261,7 +261,7 @@ export function AudioSilencePadder() {
 
       {isWorking && (
         <div className="s-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Processing">
-          <span style={{ width: `${progress}%` }} />
+          <span style={{ transform: `scaleX(${progress / 100})` }} />
           <span className="s-mono">{progress}%</span>
         </div>
       )}

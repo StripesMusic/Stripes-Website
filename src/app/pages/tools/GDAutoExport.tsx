@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ToolPage } from "../../components/ToolPage";
 
 const demoGif = "https://assets.musicbystripes.com/GDAutoExportExample.gif";
@@ -7,6 +7,15 @@ export function GDAutoExport() {
   const [driveLink, setDriveLink] = useState("");
   const [finalLink, setFinalLink] = useState("");
   const [status, setStatus] = useState<{ text: string; good: boolean } | null>(null);
+  const [bad, setBad] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // a link that won't work: the field turns red and shakes once (restarts if pressed again)
+  const shake = () =>
+    inputRef.current?.animate(
+      ["0px", "-10px", "10px", "-6px", "6px", "-3px", "0px"].map((x) => ({ transform: `translateX(${x})`, easing: "ease-out" })),
+      { duration: 360 },
+    );
 
   const convert = () => {
     const input = driveLink.trim();
@@ -14,8 +23,11 @@ export function GDAutoExport() {
     if (!id) {
       setFinalLink("");
       setStatus({ text: "That isn't a Google Drive file link", good: false });
+      setBad(true);
+      shake();
       return;
     }
+    setBad(false);
     setFinalLink(`https://drive.google.com/uc?export=download&id=${id}`);
     setStatus(null);
   };
@@ -26,6 +38,7 @@ export function GDAutoExport() {
     setDriveLink("");
     setFinalLink("");
     setStatus(null);
+    setBad(false);
   };
 
   return (
@@ -62,13 +75,18 @@ export function GDAutoExport() {
         <label className="s-field">
           <span className="s-mono">Google Drive file link</span>
           <input
-            className="s-input"
+            ref={inputRef}
+            className={"s-input" + (bad ? " is-bad" : "")}
+            aria-invalid={bad || undefined}
             type="text"
             inputMode="url"
             autoComplete="off"
             spellCheck={false}
             value={driveLink}
-            onChange={(e) => setDriveLink(e.target.value)}
+            onChange={(e) => {
+              setDriveLink(e.target.value);
+              setBad(false);
+            }}
             placeholder="https://drive.google.com/file/d/FILE_ID/view"
             aria-describedby="gd-hint"
           />
