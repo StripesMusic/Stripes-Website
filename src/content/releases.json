@@ -5,16 +5,14 @@
       "type": "Single",
       "date": "04 Aug 2023",
       "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Boom_Artwork.jpg",
-      "link": "/link/boom",
-      "collaborators": []
+      "link": "/link/boom"
     },
     {
       "title": "Send Me An Angel",
       "type": "Single",
       "date": "05 Jan 2024",
       "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Send_Me_An_Angel_Artwork.jpg",
-      "link": "/link/sendmeanangel",
-      "collaborators": []
+      "link": "/link/sendmeanangel"
     },
     {
       "title": "The End Edit",
@@ -160,8 +158,7 @@
       "type": "Unofficial Remix",
       "date": "23 May 2025",
       "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Infinity_Remix_Artwork.jpg",
-      "link": "/link/infinityremix",
-      "collaborators": []
+      "link": "/link/infinityremix"
     },
     {
       "title": "Love Me Too",
@@ -197,8 +194,7 @@
       "type": "Single",
       "date": "20 Jun 2025",
       "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Never_Looking_Back_Artwork.jpg",
-      "link": "/link/neverlookingback",
-      "collaborators": []
+      "link": "/link/neverlookingback"
     },
     {
       "title": "Ghost Of You Remix",
@@ -251,8 +247,9 @@
       "title": "Lost In You Remix",
       "type": "Unofficial Remix",
       "date": "28 Nov 2025",
-      "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg",
+      "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Remix_Artwork.jpg",
       "link": "/link/lostinyou",
+      "preview": "https://assets.musicbystripes.com/previews/lostinyouremix.mp3",
       "collaborators": [
         {
           "name": "Toxic Wraith",
@@ -336,6 +333,13 @@
           "link": "https://open.spotify.com/artist/46zB3pu5W8PMqhW6Nchb7i"
         }
       ]
+    },
+    {
+      "title": "Lost In You",
+      "type": "Single",
+      "date": "18 Dec 2026",
+      "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg",
+      "link": "/link/lostinyou"
     }
   ]
 }
