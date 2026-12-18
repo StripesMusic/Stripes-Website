@@ -198,10 +198,10 @@ export const gates: Gate[] = [
   {
     slug: "lostinyou",
     title: "Lost In You",
-    artists: "Stripes",
+    artists: "Toxic Wraith, Stripes, Chen Chao",
     type: "Single",
     date: "18 Dec 2026",
-    cover: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg",
+    cover: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg?v=2",
     // streaming links and a download still to come
     links: [],
   },

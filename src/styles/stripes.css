@@ -45,13 +45,14 @@
 @property --s-hi { syntax: "<color>"; inherits: true; initial-value: #b9e14d; }
 /* contrast-checked: text, muted and button text all pass 4.5:1 on their panel */
 :root[data-scene="ep"] {
-  --s-bg: #131313;
-  --s-panel: #1f1f1f;
-  --s-fg: #d8dccd;
-  --s-muted: #9b9f91;
-  --s-accent: #aedd66;
-  --s-accent-ink: #1f1f1f;
-  --s-hi: #aedd66;
+  /* Lost In You: the cover's night-sky ink with its pink glow */
+  --s-bg: #12121c;
+  --s-panel: #1c1b29;
+  --s-fg: #ebe4ec;
+  --s-muted: #a7a0ae;
+  --s-accent: #f28ba8;
+  --s-accent-ink: #1c1b29;
+  --s-hi: #f28ba8;
 }
 :root[data-scene="releases"] {
   --s-bg: #b7ccc8;
@@ -111,7 +112,7 @@
   color-scheme: light;
 }
 /* Light mode (the theme button in the nav). Each scene gets its opposite, so the page still
-   alternates; the EP keeps its charcoal like the artwork and the drum photo stays blue. */
+   alternates; the featured release keeps its artwork's dark and the drum photo stays blue. */
 :root[data-theme="light"] {
   --s-bg: #cdcec8;
   --s-panel: #e4e5e0;
@@ -123,13 +124,14 @@
   color-scheme: light;
 }
 :root[data-theme="light"][data-scene="ep"] {
-  --s-bg: #131313;
-  --s-panel: #1f1f1f;
-  --s-fg: #d8dccd;
-  --s-muted: #9b9f91;
-  --s-accent: #aedd66;
-  --s-accent-ink: #1f1f1f;
-  --s-hi: #aedd66;
+  /* Lost In You: the cover's night-sky ink with its pink glow */
+  --s-bg: #12121c;
+  --s-panel: #1c1b29;
+  --s-fg: #ebe4ec;
+  --s-muted: #a7a0ae;
+  --s-accent: #f28ba8;
+  --s-accent-ink: #1c1b29;
+  --s-hi: #f28ba8;
   color-scheme: dark;
 }
 :root[data-theme="light"][data-scene="releases"] {
@@ -2388,14 +2390,16 @@ html.s-locked {
   }
 }
 
-/* preloader, "Meter into the red": the EP's charcoal and acid lime, with a red clip zone */
+/* preloader, "Meter into the red": the featured release's colours (Lost In You: night ink and its
+   pink glow, with the sky's blue on the meter), and a red clip zone */
 html.s-preloading {
   overflow: hidden;
 }
 .s-pre {
-  --s-fg: #d8dccd;
-  --s-muted: #9b9f91;
-  --s-hi: #aedd66;
+  --s-fg: #ebe4ec;
+  --s-muted: #a7a0ae;
+  --s-hi: #a9c4ff;
+  --pink: #f28ba8;
   --red: #ff4d3a;
   position: fixed;
   inset: 0;
@@ -2405,7 +2409,7 @@ html.s-preloading {
   justify-content: space-between;
   padding: 20px 0 22px;
   overflow: hidden;
-  background: #1f1f1f;
+  background: #1c1b29;
   color: var(--s-fg);
   font-family: var(--s-sans);
   clip-path: inset(0 0 0 0);
@@ -2430,12 +2434,12 @@ html.s-preloading {
   height: 108%;
   object-fit: cover;
   opacity: 0;
-  filter: saturate(0.6) blur(3px);
+  filter: saturate(0.85) blur(2px);
   transition: opacity 0.6s ease;
   pointer-events: none;
 }
 .s-pre-cover.on {
-  opacity: 0.06;
+  opacity: 0.2;
 }
 .s-pre-row {
   position: relative;
@@ -2461,7 +2465,7 @@ html.s-preloading {
   font-variation-settings: "wdth" 80, "opsz" 96;
   line-height: 0.86;
   letter-spacing: -0.045em;
-  text-align: center;
+  text-align: right;
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.5s ease, transform 0.8s var(--s-ease);
@@ -2488,7 +2492,7 @@ html.s-preloading {
   line-height: 0.9;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--s-hi);
+  color: var(--pink);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.5s ease 0.08s, transform 0.8s var(--s-ease) 0.08s;
@@ -2599,7 +2603,7 @@ html.s-preloading {
   color: color-mix(in srgb, var(--red) 60%, transparent);
 }
 .s-pre.is-clip .s-pre-clip {
-  color: #1f1f1f;
+  color: #1c1b29;
   background: var(--red);
   border-color: var(--red);
 }

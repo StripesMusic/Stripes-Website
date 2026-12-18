@@ -1,7 +1,7 @@
-// The Out Of Control EP: its cover, then the tracklist with a preview on each track. On the
+// The featured release (data/releases.ts ep): its cover, then the tracklist with a preview on each track. On the
 // homepage and the Music page; the Music page links to its free downloads instead of back to itself.
 import { Link } from "react-router";
-import { ep, clipUrl } from "../../data/releases";
+import { ep, epKind, clipUrl } from "../../data/releases";
 import { audio, type Track } from "../../lib/audio";
 import { useAudio } from "../../lib/useAudio";
 import { ImageSlot } from "../ImageSlot";
@@ -19,7 +19,7 @@ export function EpBody({ onMusic = false }: { onMusic?: boolean }) {
       </Link>
       <div className="s-ep-info">
         <p className="s-mono">
-          New {ep.type} · {ep.date}
+          New {epKind} · {ep.date}
         </p>
         <h2 className="s-ep-title">{ep.title}</h2>
         <ol className="s-ep-tracks">
@@ -55,7 +55,7 @@ export function EpBody({ onMusic = false }: { onMusic?: boolean }) {
           ) : (
             <>
               <Link className="s-btn s-btn-solid" to={ep.link}>
-                Listen to the {ep.type} ↗
+                Listen to the {epKind} ↗
               </Link>
               <Link className="s-btn" to="/music">
                 All music
