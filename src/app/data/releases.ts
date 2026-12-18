@@ -9,16 +9,17 @@ export type Release = {
   image: string;
   link: string;
   collaborators: Collaborator[];
-  // the clip's file name in previews/ when it isn't the link slug; "none" while there's no clip
+  // the clip's file name in previews/ (or its full link) when it isn't the link slug; "none" while there's no clip
   preview?: string;
 };
 
 // Newest first, in src/content/releases.json. The homepage and the Music page both read from here.
-export const releases = data.items as Release[];
+// The panel drops an empty "With" list when it saves, so a release may come without collaborators.
+export const releases = (data.items as Partial<Release>[]).map((r) => ({ ...r, collaborators: r.collaborators ?? [] }) as Release);
 
 // Preview clips live on R2 at previews/<name>.mp3. The name is the fangate slug
 // ("/link/forgetyou" -> "forgetyou") unless the release says otherwise.
-export const clipUrl = (name: string) => `https://assets.musicbystripes.com/previews/${name}.mp3`;
+export const clipUrl = (name: string) => (/^https?:/.test(name) ? name : `https://assets.musicbystripes.com/previews/${name}.mp3`);
 export const previewUrl = (r: Release) =>
   r.preview === "none" ? null : clipUrl(r.preview || r.link.split("/").pop()!);
 

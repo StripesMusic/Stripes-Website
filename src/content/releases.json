@@ -335,6 +335,26 @@
       ]
     },
     {
+      "title": "Out Of Control EP",
+      "type": "EP",
+      "date": "16 Oct 2026",
+      "image": "https://assets.musicbystripes.com/releases%20cover%20arts/Out_Of_Control_Artwork.jpg",
+      "link": "/link/outofcontrolep",
+      "preview": "outofcontrol",
+      "collaborators": [
+        {
+          "name": "7sunami",
+          "image": "https://assets.musicbystripes.com/releases%20collaborators/7sunami.jpg",
+          "link": "https://open.spotify.com/artist/5FINL72stprdOm9iCN7E5M"
+        },
+        {
+          "name": "Thome",
+          "image": "https://assets.musicbystripes.com/releases%20collaborators/Thome.jpg",
+          "link": "https://open.spotify.com/artist/46zB3pu5W8PMqhW6Nchb7i"
+        }
+      ]
+    },
+    {
       "title": "Lost In You",
       "type": "Single",
       "date": "18 Dec 2026",
