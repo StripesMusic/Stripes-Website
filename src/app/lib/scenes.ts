@@ -7,7 +7,7 @@ import { getTheme, onTheme } from "./theme";
 // the page background of each scene, for the phone's browser bar
 const LIGHT: Record<string, string> = {
   hero: "#cdcec8",
-  ep: "#131313",
+  ep: "#12121c",
   releases: "#102729",
   olive: "#c4c7b7",
   designs: "#c6c7c3",
@@ -18,7 +18,7 @@ const LIGHT: Record<string, string> = {
 };
 const DARK: Record<string, string> = {
   hero: "#343434",
-  ep: "#131313",
+  ep: "#12121c",
   releases: "#b7ccc8",
   olive: "#262626",
   designs: "#262626",

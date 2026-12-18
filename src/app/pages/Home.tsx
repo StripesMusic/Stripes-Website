@@ -16,7 +16,7 @@ import { Eq } from "../components/home/Eq";
 import { ImageSlot } from "../components/ImageSlot";
 import { Photo } from "../components/Photo";
 import { PressBio } from "../components/PressBio";
-import { ep } from "../data/releases";
+import { ep, epKind } from "../data/releases";
 import { drumCovers, thumbUrl } from "../data/drums";
 import { photos } from "../data/images";
 import { socials } from "../data/socials";
@@ -169,10 +169,10 @@ export function Home() {
               <span>
                 <span className="s-mono s-lip-label">Out now</span>
                 <span className="s-lip-title">
-                  {ep.title} {ep.type}
+                  {ep.type === "EP" ? `${ep.title} EP` : ep.title}
                 </span>
                 <span className="s-lip-sub">
-                  {ep.date} · {ep.tracks.length} tracks
+                  {ep.date} · {ep.tracks.length > 1 ? `${ep.tracks.length} tracks` : `New ${epKind}`}
                 </span>
               </span>
             </Link>

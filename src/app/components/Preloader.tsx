@@ -1,8 +1,9 @@
-// "Meter into the red", for the Out of Control EP: a stereo level meter climbs on each beat at
-// 128 BPM until it clips, the title shakes apart, then the screen lifts off the site.
+// "Meter into the red", now for Lost In You (the featured release in data/releases.ts): a stereo
+// level meter climbs on each beat at 128 BPM over the cover until it clips, the title shakes
+// apart, then the screen lifts off the site.
 // Silent, about 1.6 seconds, once per session; any click, key or scroll skips it.
 import { useEffect, useRef } from "react";
-import { ep } from "../data/releases";
+import { ep, epKind } from "../data/releases";
 import { loopPreloader, markReady } from "../lib/intro";
 import { onFrame } from "../lib/ticker";
 import { pleaseFamily } from "../lib/adobeFonts";
@@ -146,7 +147,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   const words = ep.title.split(" ");
   return (
     <div className="s-pre" ref={rootRef} aria-hidden="true">
-      {/* the EP's cover, barely there */}
+      {/* the release's cover, softly behind everything */}
       <img className="s-pre-cover" src={ep.image} alt="" decoding="async" onLoad={(e) => e.currentTarget.classList.add("on")} />
       <div className="s-pre-grain" />
       <div className="s-pre-row s-pad">
@@ -164,7 +165,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
             ))}
           </p>
           <p className="s-pre-promo">
-            <span>New {ep.type}</span>
+            <span>New {epKind}</span>
             <span>Out now</span>
           </p>
         </div>
