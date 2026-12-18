@@ -34,6 +34,10 @@ const save = (k: string) => {
 
 type Step = { key: string; label: string; icon: "sc" | "ig"; done: boolean; busy?: boolean; act: () => void };
 
+// the button for an outside gate names the site it opens
+const outsideName = (url: string) =>
+  /hypeddit\./i.test(url) ? "Get it on Hypeddit ↗" : /droploud\./i.test(url) ? "Get it on DropLoud ↗" : "Get the download ↗";
+
 export function Fangate({ g }: { g: Gate }) {
   const path = `/link/${g.slug}`;
   const [params, setParams] = useSearchParams();
@@ -179,7 +183,7 @@ export function Fangate({ g }: { g: Gate }) {
                 </ol>
               )}
 
-              {g.tracks ? (
+              {g.tracks && g.gate !== false ? (
                 <ol className="s-gate-tracks">
                   {tracks.map((t) => (
                     <li key={t.n} className={playing(t.t) ? "is-playing" : ""}>
@@ -203,7 +207,7 @@ export function Fangate({ g }: { g: Gate }) {
                 </button>
               ) : (
                 <a className="s-btn s-btn-solid s-gate-go" href={g.download} target="_blank" rel="noopener noreferrer">
-                  Get it on Hypeddit ↗
+                  {outsideName(g.download!)}
                 </a>
               )}
             </section>
