@@ -113,7 +113,9 @@ export function Fangate({ g }: { g: Gate }) {
       ? "Stream the EP anywhere, or download every track's masters free."
       : hasDownload
         ? "Stream it anywhere, or download the masters free, extended mix included."
-        : `Stream it on ${PLATFORMS[g.links[0][0]].name}.`);
+        : g.links.length
+          ? `Stream it on ${PLATFORMS[g.links[0][0]].name}.`
+          : "Streaming links are on the way.");
 
   return (
     <div className="s-gate" data-scene="ep">
@@ -207,26 +209,28 @@ export function Fangate({ g }: { g: Gate }) {
             </section>
           )}
 
-          <section className="s-gate-block" aria-labelledby="gate-listen">
-            <div className="s-gate-head">
-              <h2 className="s-mono" id="gate-listen">
-                {g.what === "pack" ? "Hear the mix" : "Stream"}
-              </h2>
-            </div>
-            <ul className="s-gate-links">
-              {g.links.map(([p, url]) => {
-                const { name, Icon } = PLATFORMS[p];
-                return (
-                  <li key={p}>
-                    <a className="s-btn" href={url} target="_blank" rel="noopener noreferrer">
-                      <Icon className="s-gate-ico" />
-                      {name} ↗
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          {g.links.length > 0 && (
+            <section className="s-gate-block" aria-labelledby="gate-listen">
+              <div className="s-gate-head">
+                <h2 className="s-mono" id="gate-listen">
+                  {g.what === "pack" ? "Hear the mix" : "Stream"}
+                </h2>
+              </div>
+              <ul className="s-gate-links">
+                {g.links.map(([p, url]) => {
+                  const { name, Icon } = PLATFORMS[p];
+                  return (
+                    <li key={p}>
+                      <a className="s-btn" href={url} target="_blank" rel="noopener noreferrer">
+                        <Icon className="s-gate-ico" />
+                        {name} ↗
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </div>
