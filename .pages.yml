@@ -1,7 +1,8 @@
 # The content panel (Pages CMS, app.pagescms.org): forms for the site's lists, saved straight to
 # src/content/*.json in this repo. Every save is a commit, and Cloudflare rebuilds the site.
 # Images and videos stay in the assets bucket: upload them there and paste their link.
-# Each list is stored oldest first, so new entries go at the bottom and get the next number.
+# Each list is stored oldest first, so new entries go at the bottom and get the next number
+# (socials stay in display order).
 
 content:
   - name: artwork
@@ -252,3 +253,155 @@ content:
             label: Link
             type: string
             required: true
+
+  - name: fangates
+    label: Download pages
+    type: file
+    path: src/content/fangates.json
+    format: json
+    fields:
+      - name: items
+        label: Download pages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '#{index}   {date} · {title}  (/link/{slug})'
+        fields:
+          - name: slug
+            label: Page name
+            type: string
+            required: true
+            description: 'The end of the link: "forgetyou" makes musicbystripes.com/link/forgetyou. Lowercase, no spaces. Point the release in Music at "/link/<this>".'
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: artists
+            label: Artists
+            type: string
+            description: 'As shown under the title, like "Stripes, 7sunami".'
+          - name: type
+            label: Type
+            type: select
+            required: true
+            options:
+              values: [Single, EP, Official Remix, Unofficial Remix, Unofficial Edit, Unofficial Flip, Mashup pack]
+          - name: date
+            label: Release date
+            type: string
+            required: true
+            description: 'Like "18 Dec 2026".'
+          - name: cover
+            label: Cover link
+            type: string
+            required: true
+            description: 'From the assets bucket. If you replaced a file under the same name, add ?v=2 (then ?v=3…) to the end so the new one shows straight away.'
+          - name: links
+            label: Stream links
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{platform}'
+            fields:
+              - name: platform
+                label: Platform
+                type: select
+                required: true
+                options:
+                  values:
+                    - name: spotify
+                      label: Spotify
+                    - name: apple
+                      label: Apple Music
+                    - name: ytmusic
+                      label: YouTube Music
+                    - name: youtube
+                      label: YouTube
+                    - name: soundcloud
+                      label: SoundCloud
+                    - name: deezer
+                      label: Deezer
+              - name: url
+                label: Link
+                type: string
+                required: true
+          - name: download
+            label: Download link (my own gate)
+            type: string
+            description: 'A direct download (make one with the GD Auto Export tool). It unlocks after following on SoundCloud and Instagram. Leave empty for no download.'
+          - name: useOutsideGate
+            label: Use an outside gate instead (Hypeddit, DropLoud…)
+            type: boolean
+            description: 'When on, the download button opens the link below instead of my own gate. The download link above stays saved, so you can switch back.'
+          - name: outsideGate
+            label: Outside gate link
+            type: string
+            description: 'The Hypeddit or DropLoud page, like https://hypeddit.com/…'
+          - name: follows
+            label: Also follow on Instagram
+            type: object
+            list: true
+            description: 'Extra accounts to follow before my own gate unlocks (a collaborator, for example).'
+            fields:
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: href
+                label: Instagram link
+                type: string
+                required: true
+          - name: tracks
+            label: Tracks (EPs and packs only)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{n} {title}'
+            description: 'Leave empty for a single. Each track gets a preview and its own download.'
+            fields:
+              - name: n
+                label: Number
+                type: string
+                description: 'Like "01".'
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: artists
+                label: Artists
+                type: string
+              - name: preview
+                label: Preview clip
+                type: string
+                description: 'Its name in previews/ without .mp3, like "forgetyou".'
+              - name: download
+                label: Download link
+                type: string
+          - name: blurb
+            label: Line under the artists
+            type: text
+            description: 'Leave empty for the usual line ("Stream it anywhere, or download the masters free…").'
+          - name: what
+            label: Download is a
+            type: select
+            options:
+              values:
+                - name: track
+                  label: Track (default)
+                - name: pack
+                  label: Pack ("Download the pack", "Hear the mix")
+
+  - name: featured
+    label: Featured release
+    type: file
+    path: src/content/featured.json
+    format: json
+    fields:
+      - name: page
+        label: Download page to feature
+        type: string
+        required: true
+        description: 'The page name from Download pages, like "lostinyou". It fills the big block on Home and Music, the "Out now" bar, the hero Preview button and the loading animation.'

@@ -1,4 +1,6 @@
 import data from "../../content/releases.json";
+import featuredData from "../../content/featured.json";
+import { gateFor, gates } from "./fangates";
 
 export type Collaborator = { name: string; image: string; link: string };
 
@@ -23,16 +25,24 @@ export const clipUrl = (name: string) => (/^https?:/.test(name) ? name : `https:
 export const previewUrl = (r: Release) =>
   r.preview === "none" ? null : clipUrl(r.preview || r.link.split("/").pop()!);
 
-// The newest release, featured at the top of the homepage and the Music page, and in the
-// loading animation. A single has one track; an EP lists them all.
-// (?v=2 skips Cloudflare's cached copy of the old file under the same name)
+// The release featured at the top of the homepage and the Music page, and in the loading
+// animation: the download page named in src/content/featured.json (panel: "Featured release").
+// An EP lists its tracks; a single is one track whose preview is named after its page.
+const featured = gateFor(featuredData.page.trim().replace(/^\/?(link\/)?/, "")) ?? gates[gates.length - 1];
 export const ep = {
-  title: "Lost In You",
-  type: "Single",
-  date: "18 Dec 2026",
-  image: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg?v=2",
-  link: "/link/lostinyou",
-  tracks: [{ n: "01", title: "Lost In You", artists: "Toxic Wraith, Stripes, Chen Chao", preview: "lostinyou" }],
+  title: featured.title,
+  type: featured.type,
+  date: featured.date,
+  image: featured.cover,
+  link: `/link/${featured.slug}`,
+  tracks: featured.tracks?.map(({ n, title, artists, preview }) => ({ n, title, artists, preview })) ?? [
+    {
+      n: "01",
+      title: featured.title,
+      artists: featured.artists,
+      preview: releases.find((r) => r.link === `/link/${featured.slug}`)?.preview ?? featured.slug,
+    },
+  ],
 };
 // how the type reads mid-sentence ("New single", "Listen to the EP")
 export const epKind = ep.type === "EP" ? "EP" : ep.type.toLowerCase();
