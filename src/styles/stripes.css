@@ -2465,7 +2465,7 @@ html.s-preloading {
   font-variation-settings: "wdth" 80, "opsz" 96;
   line-height: 0.86;
   letter-spacing: -0.045em;
-  text-align: center;
+  text-align: right;
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.5s ease, transform 0.8s var(--s-ease);
