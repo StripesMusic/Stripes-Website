@@ -197,11 +197,21 @@ export const gates: Gate[] = [
   },
   {
     slug: "lostinyou",
+    title: "Lost In You",
+    artists: "Stripes",
+    type: "Single",
+    date: "18 Dec 2026",
+    cover: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg",
+    // streaming links and a download still to come
+    links: [],
+  },
+  {
+    slug: "lostinyouremix",
     title: "Lost In You (Toxic Wraith, Stripes Remix)",
     artists: "Quintino, NERVO",
     type: "Unofficial Remix",
     date: "28 Nov 2025",
-    cover: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Artwork.jpg",
+    cover: "https://assets.musicbystripes.com/releases%20cover%20arts/Lost_In_You_Remix_Artwork.jpg",
     links: [
       ["soundcloud", "https://soundcloud.com/toxicwraithmusic/quintino-nervo-lost-in-you-toxic-wraith-stripes-remix"],
     ],
