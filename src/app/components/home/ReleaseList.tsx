@@ -10,9 +10,11 @@ import { Eq } from "./Eq";
 import { ImageSlot } from "../ImageSlot";
 
 const credits = (r: Release) => (r.collaborators.length ? "with " + r.collaborators.map((c) => c.name).join(", ") : "Stripes");
+// Two releases can share a download page (a single and its remix), so a row is known by its link and title.
+const idOf = (r: Release) => r.link + "#" + r.title;
 export const trackFor = (r: Release): Track | null => {
   const url = previewUrl(r);
-  return url ? { id: r.link, title: r.title, sub: credits(r), url, href: r.link } : null;
+  return url ? { id: idOf(r), title: r.title, sub: credits(r), url, href: r.link } : null;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -81,13 +83,13 @@ export function ReleaseList({ count = 8, full = false }: { count?: number; full?
   };
   const leaveList = () => {
     setHover(-1);
-    if (previews && list.some((r) => audio.isCurrent(r.link))) audio.stop();
+    if (previews && list.some((r) => audio.isCurrent(idOf(r)))) audio.stop();
   };
   const togglePreviews = () => {
     const on = !previews;
     setPreviews(on);
     if (on) audio.arm();
-    else if (list.some((r) => audio.isCurrent(r.link))) audio.stop();
+    else if (list.some((r) => audio.isCurrent(idOf(r)))) audio.stop();
   };
 
   return (
@@ -130,12 +132,12 @@ export function ReleaseList({ count = 8, full = false }: { count?: number; full?
       )}
       <ol className="s-rel-list" onPointerMove={fine ? onMove : undefined} onPointerLeave={leaveList}>
         {list.map((r, i) => {
-          const playing = state.playing && state.track?.id === r.link;
+          const playing = state.playing && state.track?.id === idOf(r);
           const track = trackFor(r);
           const year = r.date.slice(-4);
           const newYear = full && year !== list[i - 1]?.date.slice(-4);
           return (
-            <Fragment key={r.link}>
+            <Fragment key={idOf(r)}>
               {newYear && (
                 <li className="s-rel-year" aria-hidden="true">
                   <span className="s-num">{year}</span>
@@ -167,7 +169,7 @@ export function ReleaseList({ count = 8, full = false }: { count?: number; full?
       {fine && (
         <div className="s-rel-float" ref={floatRef} aria-hidden="true">
           {list.map((r, i) => (
-            <img key={r.link} src={r.image} alt="" className={hover === i ? "on" : ""} loading="lazy" />
+            <img key={idOf(r)} src={r.image} alt="" className={hover === i ? "on" : ""} loading="lazy" />
           ))}
         </div>
       )}
